@@ -1004,15 +1004,29 @@ fn call_object(program:Program,state:State,id:u64,receiver:v.Value,arguments:Lis
         fn(error)=>failure(state,error));
 }
 fn call_dispatch(program:Program,state:State,callee:v.Value,receiver:v.Value,arguments:List<v.Value>)->State {
-    return match callee {
-        v.Value.Object(id) => call_object(program,state,id,receiver,arguments),
-        v.Value.Undefined => failure(state,c.Failure.Type), v.Value.Null => failure(state,c.Failure.Type),
-        v.Value.Boolean(b) => failure(state,c.Failure.Type), v.Value.Number(n) => failure(state,c.Failure.Type),
-        v.Value.BigInteger(n) => failure(state,c.Failure.Type), v.Value.Text(s) => failure(state,c.Failure.Type), v.Value.Symbol(s) => failure(state,c.Failure.Type),
-    };
+    // Materialize the tag projection before entering a JS call. Keeping the
+    // call inside Value's enum match retains its decision-tree evaluator
+    // frames for the whole call setup; the projection has no side effects.
+    let identity=h.identity(callee);
+    if identity==None {return failure(state,c.Failure.Type);}
+    let id:u64=identity.fold(fn(id)=>id,fn(unit)=>0);
+    return call_object(program,state,id,receiver,arguments);
 }
+
 fn call_value(program:Program,state:State,callee:v.Value,receiver:v.Value,arguments:List<v.Value>)->State {
     return schedule(state,[w.Job{..w.job(25,callee,receiver,0,0),arguments:arguments}]);
+}
+// Generic library-driver boundary. These helpers expose/consume only the next
+// ordinary call job; no library name, host behavior or VM state field is added.
+record Call { callee:v.Value, receiver:v.Value, arguments:List<v.Value>, }
+fn pending_call(state:State)->Option<Call> {
+    let job=state.jobs.at_or(0,w.job(0,v.Value.Undefined,v.Value.Undefined,0,0));
+    return if state.status==Status.Running && length(state.jobs)>0 && job.operation==25 {
+        Some(Call{callee:job.left,receiver:job.right,arguments:job.arguments})
+    } else {None};
+}
+fn consume_call(state:State)->Result<State,c.Failure> {
+    return pending_call(state).fold(fn(call)=>Ok(State{..state,jobs:state.jobs.drop(1),steps:state.steps+1}),fn(unit)=>Err(c.Failure.InvalidState));
 }
 fn call(program:Program,state:State,count:u32)->State {
     let n=length(state.stack);
@@ -1460,6 +1474,9 @@ fn work_array_value(program:Program,state:State,job:w.Job,value:v.Value)->State 
 fn work(program:Program,state:State)->State {
     let job=state.jobs.at_or(0,w.job(4294967295,v.Value.Undefined,v.Value.Undefined,0,0));
     let next=State{..state,jobs:state.jobs.drop(1)};
+    // Disjoint extended jobs have their own dispatcher. Basic property/call
+    // operations must not retain every later family guard during execution.
+    if job.operation>=67 {return work_extended(program,next,job);}
     // Converted binary operands are ready here. Dispatch directly so numeric
     // remainder does not spend the reference nesting budget in work routing.
     if job.operation==9 {return if length(next.stack)==0 {fault(next,c.Failure.InvalidState)} else {
@@ -1473,11 +1490,10 @@ fn work(program:Program,state:State)->State {
     if job.operation==51 {return if length(next.stack)==0 {fault(next,c.Failure.InvalidState)} else {
         construct_prototype(program,pop(next,1),job,top(next))
     };}
-    if job.operation>=151 && job.operation<=165 {return if job.operation==165 {weak_upsert_work(next,job)} else {set_operation_work(program,next,job)};}
-    if job.operation>=147 && job.operation<=150 {return instance_work(program,next,job);}
-    if job.operation>=139 && job.operation<=146 {return map_extra_work(program,next,job);}
-    if job.operation>=123 && job.operation<=138 {return collection_work(program,next,job);}
-    if job.operation==27 {return native_call(program,next,job.a,job.left,job.arguments);}
+    // Both call routes already carry complete operands. Share the existing
+    // early call guard so ordinary JS calls leave nesting budget for frames
+    // without growing the work function's checked executable AST spine.
+    if job.operation==25 || job.operation==27 {return work_call(program,next,job);}
     // Class-element registration only mutates ordinary class metadata. Keep
     // it outside the general work chain so the checked reference evaluator
     // can reach that mutation without spending its nesting budget dispatching.
@@ -1492,6 +1508,13 @@ fn work(program:Program,state:State)->State {
     if job.operation==2 {return if length(next.stack)==0 {fault(next,c.Failure.InvalidState)} else {
         property_write_ready(program,pop(next,1),job,top(next))
     };}
+    return work_tail(program,next,job);
+}
+fn work_extended(program:Program,next:State,job:w.Job)->State {
+    if job.operation>=151 && job.operation<=165 {return if job.operation==165 {weak_upsert_work(next,job)} else {set_operation_work(program,next,job)};}
+    if job.operation>=147 && job.operation<=150 {return instance_work(program,next,job);}
+    if job.operation>=139 && job.operation<=146 {return map_extra_work(program,next,job);}
+    if job.operation>=123 && job.operation<=138 {return collection_work(program,next,job);}
     if job.operation==121 || job.operation==122 {return if job.operation==121 {enumeration_step(next,job.left)} else {arguments_work(next,job)};}
     if job.operation>=100 && job.operation<=111 {return iterator_work(program,next,job);}
     if job.operation>=112 && job.operation<=120 {return pattern_work(program,next,job);}
@@ -1538,6 +1561,10 @@ fn work_class(program:Program,next:State,job:w.Job)->State {
     if job.operation==52 {return array_method_ready(program,next,job);}
     if job.operation==53 {return failure(next,if job.a==1 {c.Failure.Reference} else {if job.a==2 {c.Failure.Type} else {if job.a==3 {c.Failure.Range} else {c.Failure.Syntax}}});}
     return fault(next,c.Failure.InvalidState);
+}
+fn work_call(program:Program,next:State,job:w.Job)->State {
+    if job.operation==25 {return call_dispatch(program,next,job.left,job.right,job.arguments);}
+    return native_call(program,next,job.a,job.left,job.arguments);
 }
 fn work_remaining(program:Program,next:State,job:w.Job)->State {
     if job.operation==49 {return write_resolved(program,schedule(next,[w.job(35,v.Value.Undefined,job.third,0,0)]),job.left,array.length_key(),job.right);}
