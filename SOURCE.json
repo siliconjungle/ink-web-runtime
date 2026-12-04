@@ -1,6 +1,6 @@
 {
   "format": "ink-web-public-source-export-v2",
-  "source_revision": "a9893a5737620bcd527874e251df56b322095f02",
+  "source_revision": "7dbd02f85c335058687808c7ceca6fbb5925e12e",
   "source_package": "@ink/web-runtime",
   "source_files": {
     "packages/web-runtime/index.mjs": "302a02293a2c6966331506145958e0a9729de46eef6190f918fefd953cb289a1",
@@ -13,12 +13,17 @@
     "runtime/collection.ink": "3dd1baf35ea0f0f81744d28c5c31c8a5637ed0af12ea335678bd008d90f8a408",
     "runtime/completion.ink": "610f329ce0d406664a31d607869fdd94a08e866eaba73ba9ad43047285cac98d",
     "runtime/control.ink": "a5781a3b33cbc5a5af07f12816f3f36bc57fc16447f7dd7cf55d9bca5b587b04",
+    "runtime/css-cascade.ink": "f20dca81a97dead9a7c07441cb20c8ad020a227fb163608f9fb3c81a6a670285",
+    "runtime/css-selectors.ink": "772a2db362307f6d02f744a5758a1982a061ecdd70524f782f1c24eb17ff7077",
+    "runtime/css-stylesheet.ink": "4a220ea087d15b9c00bd67dd713566734a7c1a1154545a90abc37bf81957d719",
     "runtime/descriptor.ink": "1d580b8c5aceca0b86fa96020798ebb2816658dff2fc0548b7a744fcc6500d1c",
     "runtime/document.ink": "5b856bdf5c07ae0776d16bf457327a004b9e0d337eec39a58777c83f227be962",
+    "runtime/dom-attribute-bindings.ink": "0ab6d97fa0b8c5a39f25fccec9be12874ba9dc502d5d4fcbf4cabd89119624e1",
     "runtime/dom-attributes.ink": "d7a52dad8728aeaec33f5c8c55204e45a96ab24f2d6953bd5f1a50cf862f1151",
-    "runtime/dom-bindings.ink": "5cc6253df1204cce4823f241a79ed98e72bb167080754b5d0e23e4f50eca14ed",
+    "runtime/dom-bindings.ink": "48bf8c20ce5659da8afaf80f6489e38c36b49f6d073695d1853a67233eebab1b",
     "runtime/dom-character-data.ink": "df161713b2df06d3d3cc6205e649fa7d1b34edefaa8ad1d348e40a188f86c7ad",
     "runtime/dom-error.ink": "be5c4371c943062f8fc6e5da8135aaa07b9c5b044e221aa59d8aaf6d9335781d",
+    "runtime/dom-exceptions.ink": "5efc648f4da959b0ba21ad45d9c02949f9feef24f5f991edfb1307fbb20c91d6",
     "runtime/dom-names.ink": "7eb4dd8eb728d0cefa1083228e8be4e851307a807254388edb31f83b6aaadd4b",
     "runtime/dom-tree.ink": "38e07970da8805415f8942ecc5e21073a152cbd4dd86367583df3bbcddbeac86",
     "runtime/enumeration.ink": "6e84a60d0a9b347cac06a7d08407f218c403f6f42a9f87df5c6dea9b59fc8768",
@@ -32,6 +37,7 @@
     "runtime/iteration-record.ink": "0ade4b7d5a7bed6311fe94c79dda426c20dc5c0a4bfa25717eb85c4cd2bc011d",
     "runtime/iterator.ink": "8a2a1c548f325849e3dbdff6e8ed2e8bcd69a2eae89ebdada6e70a6a7985d971",
     "runtime/keyed-collection.ink": "5dc7851b556eff6208176cd2efc8865de84c643a732491a3651db19309eee6b9",
+    "runtime/library-arguments.ink": "de84f09d86260ad349d1544d8f5ca1e468e8f93a59d03b1945e100d6cb3884d5",
     "runtime/library-conversion.ink": "587b75197792ef59dcb6b2bdbb40a9b71f99bcb18092edb0c89c0fdbef21af80",
     "runtime/library-machine.ink": "2372b052acbf57b3d0528654160f21431ca684577dbf1768894d109fb9006aca",
     "runtime/library-modules.ink": "69591a84e171345fc4ae13eada4f581414011609a5209ba30ead8a23c307fa76",
@@ -52,6 +58,6 @@
     "runtime/work.ink": "c1539d0197777357b0b9343ff254d1d5fdf6f5d58e2d2faa59dc3e539ae5e78d"
   },
   "internal_dependencies": {},
-  "previous_public_commit": "746e276feaf71e9cf2af36393eb7d4a540371223",
+  "previous_public_commit": "47cdcfcc9749cafe1a08fd48677e4f0d139f7219",
   "scope": "Exact authored implementation/runtime source with derived repository/dependency/documentation metadata. Preserves public Git ancestry. Publication is not a source-equivalence or full language/browser/target/performance claim."
 }

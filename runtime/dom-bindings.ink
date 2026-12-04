@@ -8,6 +8,7 @@ import "completion.ink" as completion;
 import "dom-tree.ink" as tree;
 import "document.ink" as document;
 import "dom-character-data.ink" as characters;
+import "dom-attribute-bindings.ink" as attributes;
 import "text.ink" as text;
 
 // Ordinary one-realm DOM bindings. Compiler frontends/backends know no DOM
@@ -18,8 +19,9 @@ import "text.ink" as text;
 record Wrapper { node:u32, object:u64, }
 record Handler { object:u64, operation:u32, }
 record Prototypes { objects:List<heap.Object>, ids:List<u64>, }
-record Realm { library:library.State, store:tree.Store, owner:u32, wrappers:List<Wrapper>, handlers:List<Handler>, prototypes:List<u64>, }
+record Realm { schema:u32, library:library.State, store:tree.Store, owner:u32, wrappers:List<Wrapper>, handlers:List<Handler>, prototypes:List<u64>, attributes:attributes.State, }
 record Allocated { realm:Realm, value:value.Value, }
+record Method { name:String, operation:u32, arity:u32, }
 
 fn fault(realm:Realm,error:completion.Failure)->Realm {
     return Realm{..realm,library:library.State{..realm.library,waiting:None,machine:m.fault(realm.library.machine,error)}};
@@ -33,7 +35,8 @@ fn start(state:library.State,store:tree.Store,owner:u32)->Realm {
     // Text, CDATASection, Comment, ProcessingInstruction, DocumentType bases.
     let parents:List<u32>=[4294967295,0,1,1,1,1,5,6,5,5,1];
     let seed=foldl(parents,Prototypes{objects:state.machine.objects,ids:[]},fn(parent)=>fn(seed)=>prototype(seed,parent));
-    let base=Realm{library:library.State{..state,machine:m.State{..state.machine,objects:seed.objects}},store:store,owner:owner,wrappers:[],handlers:[],prototypes:seed.ids};
+    let initial=attributes.start(library.State{..state,machine:m.State{..state.machine,objects:seed.objects}},store,owner);
+    let base=Realm{schema:2,library:initial.library,store:store,owner:owner,wrappers:[],handlers:[],prototypes:seed.ids,attributes:initial.state};
     if state.schema!=1 || state.machine.status==m.Status.Fault {return fault(base,completion.Failure.InvalidState);}
     let doc=method(base,2,"getElementById",1,1);
     let fragment=method(doc,3,"getElementById",2,1);
@@ -46,7 +49,12 @@ fn start(state:library.State,store:tree.Store,owner:u32)->Realm {
     let previous=attribute(last,"previousSibling",10,0);
     let next=attribute(previous,"nextSibling",11,0);
     let name=attribute(next,"nodeName",12,0);
-    return attribute(name,"nodeValue",13,14);
+    let members=attribute(name,"nodeValue",13,14);
+    let methods=[Method{name:"getAttribute",operation:15,arity:1},Method{name:"setAttribute",operation:16,arity:2},
+        Method{name:"removeAttribute",operation:17,arity:1},Method{name:"hasAttribute",operation:18,arity:1},Method{name:"toggleAttribute",operation:19,arity:1},
+        Method{name:"getAttributeNS",operation:20,arity:2},Method{name:"setAttributeNS",operation:21,arity:3},Method{name:"removeAttributeNS",operation:22,arity:2},
+        Method{name:"hasAttributeNS",operation:23,arity:2},Method{name:"getAttributeNames",operation:24,arity:0},Method{name:"hasAttributes",operation:25,arity:0}];
+    return foldl(methods,members,fn(item)=>fn(realm)=>method(realm,4,item.name,item.operation,item.arity));
 }
 fn allocated_function(realm:Realm,operation:u32,allocated:library.Allocated)->Allocated {
     let id=heap.identity(allocated.value).fold(fn(id)=>id,fn(unit)=>0);
@@ -172,11 +180,22 @@ fn invoke(program:m.Program,realm:Realm,request:library.Request,node:u32,operati
     return checked(realm,conversion.string(program,realm.library,request.ticket,input));
 }
 fn serve(program:m.Program,realm:Realm,request:library.Request)->Realm {
+    if realm.schema!=2 {return fault(realm,completion.Failure.InvalidState);}
+    let input=attributes.World{state:realm.attributes,library:realm.library,store:realm.store};
+    if attributes.handles_exception(realm.attributes,request) {
+        let next=attributes.serve_exception(input,request);
+        return Realm{..realm,attributes:next.state,library:next.library,store:next.store};
+    }
     let action=operation(realm,request);
     if action==None || !library.ticket(realm.library,request.ticket) {return fault(realm,completion.Failure.InvalidState);}
     let node=receiver(realm,request.receiver);
     if node==None {return type_error(realm,request);}
     let id=node.fold(fn(id)=>id,fn(unit)=>0);
     if !tree.valid(realm.store,id) {return fault(realm,completion.Failure.InvalidState);}
-    return invoke(program,realm,request,id,action.fold(fn(action)=>action,fn(unit)=>0));
+    let operation=action.fold(fn(action)=>action,fn(unit)=>0);
+    if operation>=15 {
+        let next=attributes.serve(program,input,request,id,operation);
+        return Realm{..realm,attributes:next.state,library:next.library,store:next.store};
+    }
+    return invoke(program,realm,request,id,operation);
 }
