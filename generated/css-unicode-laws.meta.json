@@ -1,0 +1,11 @@
+{
+  "format": "ink-web-css-unicode-checked-law-view-v1",
+  "compiler_sha256": "9622e978799577cfba8cb4f230d3c8ca5cdebfd84b99879c4724e5e0947ca5b7",
+  "view_sha256": "817241c1bbec8fd2219b5ce7407c57441455de82776c22d550ae4cdb91c9079a",
+  "law": "858c93633e9feeec32b834a528782e715800c57744f61aff28191385ce936ec3",
+  "runtime_source_sha256": "3b21bbb91c73b5e3247cc64f9b598ea408c74a874e5313e9ce97e78e4cab181e",
+  "law_source_sha256": "83826201dc52017239aa92bd9d434e4c1a57b912574fbe5a88c50fc76c167c56",
+  "provided_certificate_sha256": "430433e53ee69ce0fb45ca9ca4a24699d969e4bce02d0d4114a249faa17f1cae",
+  "selected_proof_sha256": "5038e9d8d6d756ea9710df18182e64ff7c68a876dd76ce157e0442d9bb304b51",
+  "scope": "Frozen checker proves and canonically replays: if the actual imported descriptor bounds predicate accepts first/last, then first<=U+10FFFF. Counterfeit valid theorem cannot authorize original helper use. This is one source-bound numeric invariant, not the entire scanner/descriptor/source frontend/target/font/CSSOM theorem or measured optimization."
+}

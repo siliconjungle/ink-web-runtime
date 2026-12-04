@@ -1,0 +1,24 @@
+{
+  "format": "ink-web-css-unicode-javascript-kernel-v1",
+  "source_revision": "7e378fc49bd847caaa97c7fa7e611b043f647133",
+  "compiler_sha256": "9622e978799577cfba8cb4f230d3c8ca5cdebfd84b99879c4724e5e0947ca5b7",
+  "core_sha256": "851b21f93a6c10b06dba474bf4ffb332066bbd4b092da8a6a1f856ab0363c511",
+  "entry_sha256": "d11e205357d5abba2bd29e6f12a805e995b7529b0407010523431d03f4cc2927",
+  "entry_bytes": 1273909,
+  "source_hashes": {
+    "runtime/css-unicode-frontend.ink": "113db00c00871af6f96b821441da94939a445471d40a4f00273b497590d0f81e",
+    "runtime/css-unicode-range.ink": "3b21bbb91c73b5e3247cc64f9b598ea408c74a874e5313e9ce97e78e4cab181e",
+    "runtime/css-codepoints.ink": "dcf7b593affabfbce23d382743209a23cd621271615387ac596917b1f5e5e1fc",
+    "runtime/css-components.ink": "db726e20567459d46f905e3869ada08f926c0160e08e66ce3c88c65d2c4deb47",
+    "runtime/text.ink": "e03059da40108dbea391a7b1b74700f6ae0e6066f0f9c31f50cabd365490e678",
+    "runtime/css-lexer.ink": "860fb337116f02973a798e0cf484cd57d2a5e951af4aada8c728b005ffdd042a",
+    "tools/build-css-unicode-bridge.mjs": "0a800af4f88232cf5fb5356c778b72786610f792f30459f54bd0668d6c51dac4",
+    "packages/web-compiler/ink.mjs": "ecb741830dd9b1dab2d2cbaec9314f3c13191a649aeb5c6bb6ac3bc98ce87ca0",
+    "packages/web-compiler/javascript-artifacts.mjs": "2195c3685c7a27cda61df8d757606c5a70b37c8804dbee3b08c6e4fd7b6b9a4e",
+    "tests/fixtures/css-unicode/cases.json": "c98f02b398fe00a9f3cac3fac607ca71251a6bb43dbb776aec07220a7d561d6b"
+  },
+  "embedded_sources": {
+    "std:binary64_decimal": "4faa3256864e65910e6a3fa0dfb0e9d421e5a5d2668ae8c771792c3fc5970a2b"
+  },
+  "scope": "Existing generic JavaScript lowering of ordinary CSS unicode-range descriptor grammar and interval source serialization. Source/core/artifact pins and finite independent checks remain explicit; not full CSS grammar/CSSOM/host/source equivalence/performance acceptance."
+}

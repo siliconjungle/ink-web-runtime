@@ -5,7 +5,9 @@
   "license": "MIT",
   "exports": {
     ".": "./index.mjs",
-    "./css": "./css.mjs"
+    "./css": "./css.mjs",
+    "./css-unicode-range": "./css-unicode-range.mjs",
+    "./css-unicode-range/laws": "./generated/css-unicode-laws.json"
   },
   "files": [
     "index.mjs",
@@ -14,7 +16,8 @@
     "generated/*.json",
     "runtime/*.ink",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "css-unicode-range.mjs"
   ],
   "dependencies": {},
   "repository": {

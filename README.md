@@ -40,8 +40,21 @@ tokens, guarded substitution and defaulting/rollback. `css-codepoints.ink` and
 `css-lexer.ink` supply default runtime tokenization with explicit current/legacy
 character profiles. `css-serialization.ink` round-trips semantic token streams;
 `css-frontend.ink` supplies the small typed DTO bridge used by frontends.
+`css-parser.ink` preserves original/normalized source, comment gaps and component
+boundaries with EOF recovery. `css-rules.ink` traverses nested rule/declaration
+content through explicit ordinary grammar requests; complete production context
+validation remains separate.
+
+`@ink/web-runtime/css-unicode-range` supplies `captureUnicodeRanges` and
+`serializeUnicodeRanges` through a separate ordinary Ink kernel. It implements
+the Unicode font descriptor grammar, original source spans and interval output.
+The optional JSON export `@ink/web-runtime/css-unicode-range/laws` supplies its
+checked source-bound numeric bounds law closure for the existing generic checker.
+The checker must bind it to the actual imported definitions; this one invariant
+does not prove the full parser or source translation.
+
 General property grammar, shorthand/alias expansion, canonical CSSOM formatting,
-preserved comment text, complete parser recovery/descriptor handling, computed
+complete original-text CSSOM behavior, parser context/descriptor handling, computed
 styles, complete selectors/conditions and layout/paint remain open.
 
 JavaScript execution remains partial. DOM, CSS layout/paint, arbitrary web
