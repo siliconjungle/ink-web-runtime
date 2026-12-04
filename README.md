@@ -53,6 +53,21 @@ checked source-bound numeric bounds law closure for the existing generic checker
 The checker must bind it to the actual imported definitions; this one invariant
 does not prove the full parser or source translation.
 
+`css-entries.ink` adds strict declaration/rule and comma-list entry points;
+`css-font-face.ink` reparses original Unicode descriptor source in its context.
+`css-declaration-block.ink` owns ordered longhands, priorities, logical-group
+mutation and explicit grammar expansion requests. `css-declaration-value.ink`
+captures value inputs without synthetic declaration concatenation.
+`css-value-grammar.ink`, `css-value-primitives.ink` and
+`css-property-grammar.ink` supply bounded definition matching, selected lexical/
+identifier/scalar/unit predicates and CSS-wide whole-property alternatives.
+Numeric ranges, typed math and specialized predicates remain explicit requests.
+Live CSSOM bindings, canonical serialization and full property integration remain
+open. The optional JSON exports `@ink/web-runtime/css-declaration-block/laws`
+and `@ink/web-runtime/css-value-grammar/laws` supply the checked conflict-symmetry
+and endpoint-order law closures. They require actual consumer definition-context
+checking and do not prove the complete mutation/grammar/source pipeline.
+
 General property grammar, shorthand/alias expansion, canonical CSSOM formatting,
 complete original-text CSSOM behavior, parser context/descriptor handling, computed
 styles, complete selectors/conditions and layout/paint remain open.

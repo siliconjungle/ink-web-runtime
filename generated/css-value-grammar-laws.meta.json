@@ -1,0 +1,14 @@
+{
+  "format": "ink-web-css-checked-law-view-v1",
+  "compiler_sha256": "9622e978799577cfba8cb4f230d3c8ca5cdebfd84b99879c4724e5e0947ca5b7",
+  "view_sha256": "9112e56184a145db5c68476ab0dd6bd8e65810fa3f01003e4e159e2348608c7d",
+  "law": "7765b86b050fafa6e80c7b5acbc03409b5280d7aeac1785dc675368f3945bd2b",
+  "runtime_source": "css-value-grammar.ink",
+  "runtime_source_sha256": "b8de4cdd8555a8e3dc7ab74749b0b2187a88c735364d5a6f692abefe84e583bf",
+  "proof_runtime_source_sha256": "21f46935169701fe7f5b499e1e21b5d3dad8a4e796bfdc7a651a1465382b2204",
+  "helper_source_sha256": "d7b17fcb5f2c4243cdafda39b27cfb71d1ff4e9790076d07a46188839664ec93",
+  "law_source_sha256": "83f111d92ee94875dfdae5fcb2f45bc11b05f0b6bc9fd71f368b64d07bde936c",
+  "provided_certificate_sha256": "dcc72dd9f3d53aa7e1858b8f5f71cefbfae7811c104ca44f937d18d30630cb32",
+  "selected_proof_sha256": "5fffb4852002704c36bffaad8e0f506cb771563622d94a91eafd4a8d4e32d14a",
+  "scope": "Frozen checker proves and canonically replays: an accepted request endpoint implies cursor<=input count, for the actual imported endpoint validation predicate. A valid theorem for a counterfeit helper cannot authorize original helper use. One scalar source-bound invariant; not the complete grammar matcher/primitive/parser/raising/source-equivalence theorem or performance result. Actual imported helper definition context must also check against each consuming core; the containing module may differ outside that helper."
+}

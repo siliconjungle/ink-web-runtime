@@ -1,0 +1,14 @@
+{
+  "format": "ink-web-css-checked-law-view-v1",
+  "compiler_sha256": "9622e978799577cfba8cb4f230d3c8ca5cdebfd84b99879c4724e5e0947ca5b7",
+  "view_sha256": "c936856149890236eeec94c5d1d83f3f5a67369633ae41be81f97d0404ba9acc",
+  "law": "2e5c1e696b39c1a4c3b95796c76895d5f2f818beef94fffaf2d2506764ec1a0b",
+  "runtime_source": "css-declaration-block.ink",
+  "runtime_source_sha256": "878f518effcbd42b96785837c67117bc91e0d8ad5f5dd2a559383b523d8b0c01",
+  "proof_runtime_source_sha256": "878f518effcbd42b96785837c67117bc91e0d8ad5f5dd2a559383b523d8b0c01",
+  "helper_source_sha256": "e2b857fb9b296fc3cfdd089a7e9ff9788f4dcf1aa43475e54683cf65242b4658",
+  "law_source_sha256": "d8dbf31ac39c4590e4b68fbc5a26aea7b66d77d01f95d5ffadeccfec98bd24c9",
+  "provided_certificate_sha256": "2eb9872a9defb2b0b4e71ab9ceb8b90646203b00449aab234e9d05855fb256ef",
+  "selected_proof_sha256": "29ed690ef683d4d217bf7094c533a9640446c2c4f3d6e118690ba8c728d87d3f",
+  "scope": "Frozen checker proves and canonically replays symmetry of the actual imported logical-group/mapping conflict predicate. A valid theorem for a counterfeit helper cannot authorize original helper use. One scalar source-bound invariant; not a declaration ordering/mutation/parser/raising/source-equivalence theorem or performance result. Actual imported helper definition context must also check against each consuming core; the containing module may differ outside that helper."
+}
