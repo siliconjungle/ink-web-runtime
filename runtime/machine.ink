@@ -1465,6 +1465,14 @@ fn work(program:Program,state:State)->State {
     if job.operation==9 {return if length(next.stack)==0 {fault(next,c.Failure.InvalidState)} else {
         binary_primitives(pop(next,1),job,top(next))
     };}
+    // Constructor preparation and prototype installation already carry their
+    // complete operands. Keep them out of the class-work routing chain so
+    // subclass construction leaves nesting budget for ordinary heap access.
+    // This consumes the same job and stack value, with no extra VM step.
+    if job.operation==50 {return construct_dispatch(program,next,job);}
+    if job.operation==51 {return if length(next.stack)==0 {fault(next,c.Failure.InvalidState)} else {
+        construct_prototype(program,pop(next,1),job,top(next))
+    };}
     if job.operation>=151 && job.operation<=165 {return if job.operation==165 {weak_upsert_work(next,job)} else {set_operation_work(program,next,job)};}
     if job.operation>=147 && job.operation<=150 {return instance_work(program,next,job);}
     if job.operation>=139 && job.operation<=146 {return map_extra_work(program,next,job);}
@@ -1529,8 +1537,6 @@ fn work_class(program:Program,next:State,job:w.Job)->State {
     if job.operation==63 {return h.primitive_key(job.right).fold(fn(key)=>h.descriptor(next.objects,job.left,key).fold(fn(found)=>read_descriptor(program,next,job.third,found),fn(error)=>failure(next,error)),fn(error)=>failure(next,error));}
     if job.operation==52 {return array_method_ready(program,next,job);}
     if job.operation==53 {return failure(next,if job.a==1 {c.Failure.Reference} else {if job.a==2 {c.Failure.Type} else {if job.a==3 {c.Failure.Range} else {c.Failure.Syntax}}});}
-    if job.operation==50 {return construct_dispatch(program,next,job);}
-    if job.operation==51 {return if length(next.stack)==0 {fault(next,c.Failure.InvalidState)} else {construct_prototype(program,pop(next,1),job,top(next))};}
     return fault(next,c.Failure.InvalidState);
 }
 fn work_remaining(program:Program,next:State,job:w.Job)->State {
