@@ -1,0 +1,28 @@
+{
+  "name": "@ink/web-runtime",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "runtime/*.ink",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/siliconjungle/ink-web-runtime.git"
+  },
+  "homepage": "https://github.com/siliconjungle/ink-web-runtime#readme",
+  "bugs": {
+    "url": "https://github.com/siliconjungle/ink-web-runtime/issues"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
