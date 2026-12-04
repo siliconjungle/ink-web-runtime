@@ -1,8 +1,11 @@
 {
   "format": "ink-web-public-source-export-v2",
-  "source_revision": "50f20800e03d021c890218b0f3ca2a5bf21206bd",
+  "source_revision": "f985997c964928759ffb9ec987d750447cd764ce",
   "source_package": "@ink/web-runtime",
   "source_files": {
+    "packages/web-runtime/css.mjs": "dcd5f4435ac38b800a6593dba5620dfab7877afd98dddc35bd1eec6aa71d269b",
+    "packages/web-runtime/generated/css-syntax.json": "50cec901cede2b43dc1b0d3c2046b7437c498bd0f7dc533ea555fb02c1371a47",
+    "packages/web-runtime/generated/css-syntax.mjs": "3c0f1a100e60d2936e16d4b1cf61c3b74542e6dde36f542739df66286dd144b0",
     "packages/web-runtime/index.mjs": "302a02293a2c6966331506145958e0a9729de46eef6190f918fefd953cb289a1",
     "runtime/aggregate.ink": "867d698068546eb454a93d175a8a1657a10401d641c8ba3253b2078581e746a0",
     "runtime/arguments.ink": "2d495e6b3e898500087e096c646a1c260ba420147aad12523d6454ba248d6f2f",
@@ -14,10 +17,14 @@
     "runtime/completion.ink": "610f329ce0d406664a31d607869fdd94a08e866eaba73ba9ad43047285cac98d",
     "runtime/control.ink": "a5781a3b33cbc5a5af07f12816f3f36bc57fc16447f7dd7cf55d9bca5b587b04",
     "runtime/css-cascade.ink": "f20dca81a97dead9a7c07441cb20c8ad020a227fb163608f9fb3c81a6a670285",
+    "runtime/css-codepoints.ink": "dcf7b593affabfbce23d382743209a23cd621271615387ac596917b1f5e5e1fc",
     "runtime/css-components.ink": "db726e20567459d46f905e3869ada08f926c0160e08e66ce3c88c65d2c4deb47",
     "runtime/css-custom-properties.ink": "3d857ece72d34780524c414d2ec9bd633b6500065407398e3dfec001fdf7804e",
     "runtime/css-custom-style.ink": "0bb5bc46992fa17d66bcd4b1b51d5adb877c29c199d89d205425e188b1c6e8d8",
+    "runtime/css-frontend.ink": "650c2d8eab66b7467edd8c4ef9310284d3ecd6b702b4745e481ab5db04dbbad3",
+    "runtime/css-lexer.ink": "860fb337116f02973a798e0cf484cd57d2a5e951af4aada8c728b005ffdd042a",
     "runtime/css-selectors.ink": "772a2db362307f6d02f744a5758a1982a061ecdd70524f782f1c24eb17ff7077",
+    "runtime/css-serialization.ink": "659ae89c30df1aa2314376df232ed316a0705a51374c0d1c4dc8c4001877d43f",
     "runtime/css-stylesheet.ink": "4a220ea087d15b9c00bd67dd713566734a7c1a1154545a90abc37bf81957d719",
     "runtime/descriptor.ink": "1d580b8c5aceca0b86fa96020798ebb2816658dff2fc0548b7a744fcc6500d1c",
     "runtime/document.ink": "5b856bdf5c07ae0776d16bf457327a004b9e0d337eec39a58777c83f227be962",
@@ -61,6 +68,6 @@
     "runtime/work.ink": "c1539d0197777357b0b9343ff254d1d5fdf6f5d58e2d2faa59dc3e539ae5e78d"
   },
   "internal_dependencies": {},
-  "previous_public_commit": "103a00c3f7dbf53480b15d3f12c4c6d49f1c2917",
+  "previous_public_commit": "6fc4987b3c852ebb4298be56468795185552823c",
   "scope": "Exact authored implementation/runtime source with derived repository/dependency/documentation metadata. Preserves public Git ancestry. Publication is not a source-equivalence or full language/browser/target/performance claim."
 }

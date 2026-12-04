@@ -3,9 +3,15 @@
   "version": "0.1.0",
   "type": "module",
   "license": "MIT",
-  "exports": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./css": "./css.mjs"
+  },
   "files": [
     "index.mjs",
+    "css.mjs",
+    "generated/*.mjs",
+    "generated/*.json",
     "runtime/*.ink",
     "README.md",
     "LICENSE"

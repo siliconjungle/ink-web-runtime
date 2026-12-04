@@ -4,6 +4,13 @@ Ordinary Ink definitions for the developing web-language compiler stack.
 The package exports filesystem paths to its included Ink sources. Frontends
 import those definitions; target lowerings do not recognize application libraries.
 
+The optional `@ink/web-runtime/css` subpath supplies `captureCSS`, `preprocessCSS`
+and `serializeCSSTokens`. These run a pinned existing generic JavaScript lowering
+of the included ordinary Ink CSS libraries. `cssSyntaxIdentity` records its
+source/compiler/core/artifact identities. Root path imports do not load this
+kernel. Input/output profiles, budgets and typed DTO validation are explicit;
+no VM/World/Machine wire state is exposed.
+
 `document.ink` represents parsed HTML data and queries. `dom-tree.ink` adds owned
 tree insertion/removal/replacement/adoption, cloning/import and template inert
 ownership. Creation takes validated names/data. These are partial ordinary Ink
@@ -27,8 +34,15 @@ these libraries do not establish full engine compatibility.
 different type from eligible cascade declarations. `css-cascade.ink` orders
 already eligible, validated and expanded declarations by origins, importance,
 contexts, attachment, layers, specificity, scope proximity and source order.
-Property validation, shorthand/alias expansion, rollback/defaulting, variables,
-computed values, complete selectors, conditions and layout/paint remain open.
+`css-components.ink`, `css-custom-properties.ink` and `css-custom-style.ink`
+implement a scoped unregistered custom-property path with inherited computed
+tokens, guarded substitution and defaulting/rollback. `css-codepoints.ink` and
+`css-lexer.ink` supply default runtime tokenization with explicit current/legacy
+character profiles. `css-serialization.ink` round-trips semantic token streams;
+`css-frontend.ink` supplies the small typed DTO bridge used by frontends.
+General property grammar, shorthand/alias expansion, canonical CSSOM formatting,
+preserved comment text, complete parser recovery/descriptor handling, computed
+styles, complete selectors/conditions and layout/paint remain open.
 
 JavaScript execution remains partial. DOM, CSS layout/paint, arbitrary web
 application support, complete standards conformance, source correspondence and

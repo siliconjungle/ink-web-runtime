@@ -1,0 +1,24 @@
+{
+  "format": "ink-web-css-syntax-javascript-kernel-v1",
+  "source_revision": "69207e2cf65411e2d11b78338bdc23156ea32f5d",
+  "compiler_sha256": "9622e978799577cfba8cb4f230d3c8ca5cdebfd84b99879c4724e5e0947ca5b7",
+  "core_sha256": "f4849014e774fe3f4c943e3e4d5f5a8226ddceed512a7095ca2068c193d91102",
+  "entry_sha256": "3c0f1a100e60d2936e16d4b1cf61c3b74542e6dde36f542739df66286dd144b0",
+  "entry_bytes": 1257690,
+  "source_hashes": {
+    "runtime/css-frontend.ink": "650c2d8eab66b7467edd8c4ef9310284d3ecd6b702b4745e481ab5db04dbbad3",
+    "runtime/css-lexer.ink": "860fb337116f02973a798e0cf484cd57d2a5e951af4aada8c728b005ffdd042a",
+    "runtime/css-codepoints.ink": "dcf7b593affabfbce23d382743209a23cd621271615387ac596917b1f5e5e1fc",
+    "runtime/css-components.ink": "db726e20567459d46f905e3869ada08f926c0160e08e66ce3c88c65d2c4deb47",
+    "runtime/text.ink": "e03059da40108dbea391a7b1b74700f6ae0e6066f0f9c31f50cabd365490e678",
+    "runtime/css-serialization.ink": "659ae89c30df1aa2314376df232ed316a0705a51374c0d1c4dc8c4001877d43f",
+    "tools/build-css-syntax-bridge.mjs": "e4b95ead4a9c60f3a1b64246ba083f8dbf6b40bec33aeb922f6d77a3f6f800e6",
+    "packages/web-compiler/ink.mjs": "ecb741830dd9b1dab2d2cbaec9314f3c13191a649aeb5c6bb6ac3bc98ce87ca0",
+    "packages/web-compiler/javascript-artifacts.mjs": "2195c3685c7a27cda61df8d757606c5a70b37c8804dbee3b08c6e4fd7b6b9a4e",
+    "tests/fixtures/css-syntax/cases.json": "b999d582f4dd208187170400b3dc9f1b80ef3a3a50ede2144db57976dacdc80c"
+  },
+  "embedded_sources": {
+    "std:binary64_decimal": "4faa3256864e65910e6a3fa0dfb0e9d421e5a5d2668ae8c771792c3fc5970a2b"
+  },
+  "scope": "Existing generic JavaScript lowering of ordinary CSS preprocessing/default tokenization and token-stream serialization. Source/core/artifact pins and finite independent checks remain explicit; not full CSS grammar/CSSOM/host/source equivalence/performance acceptance."
+}
