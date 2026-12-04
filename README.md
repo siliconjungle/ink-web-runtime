@@ -4,6 +4,14 @@ Ordinary Ink definitions for the developing web-language compiler stack.
 The package exports filesystem paths to its included Ink sources. Frontends
 import those definitions; target lowerings do not recognize application libraries.
 
+`runtimeFile('css-numeric-range.ink')` and `css-numeric-units.ink` supply ordinary
+literal range predicates and unit scales for the generic value-grammar engine.
+Decimal/rational comparisons preserve precision; cross-radian comparisons have
+an explicit finite binary64 method. Context-dependent conversions and typed
+math remain unsupported. The selected endpoint-order law is reusable against
+the consuming grammar definition; it does not prove numeric arithmetic or full
+CSS/source equivalence.
+
 The optional `@ink/web-runtime/css` subpath supplies `captureCSS`, `preprocessCSS`
 and `serializeCSSTokens`. These run a pinned existing generic JavaScript lowering
 of the included ordinary Ink CSS libraries. `cssSyntaxIdentity` records its

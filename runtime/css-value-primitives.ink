@@ -2,6 +2,8 @@ module Ink.Web.CSSValuePrimitives;
 import "css-value-grammar.ink" as grammar;
 import "css-components.ink" as components;
 import "text.ink" as text;
+import "css-numeric-units.ink" as units;
+import "css-numeric-range.ink" as numeric;
 
 // Ordinary leaf predicates. Typed math, numeric ranges and specialized types
 // remain explicit unsupported requests, rather than approximate acceptance.
@@ -38,41 +40,39 @@ fn token_kind(name:List<u32>)->u32 {
     return if name==text.code_units("}-token") {24} else {0};
 }
 fn custom_ident(value:List<u32>)->Bool {return !word(components.lower(value),[text.code_units("initial"),text.code_units("inherit"),text.code_units("unset"),text.code_units("revert"),text.code_units("revert-layer"),text.code_units("default")]);}
-fn length_unit(value:List<u32>)->Bool {
-    return word(value,[text.code_units("px"),text.code_units("cm"),text.code_units("mm"),text.code_units("q"),text.code_units("in"),text.code_units("pt"),text.code_units("pc"),text.code_units("em"),text.code_units("ex"),text.code_units("cap"),text.code_units("ch"),text.code_units("ic"),text.code_units("lh"),text.code_units("rem"),text.code_units("rex"),text.code_units("rcap"),text.code_units("rch"),text.code_units("ric"),text.code_units("rlh")]) || viewport_unit(value);
-}
-fn viewport_unit(value:List<u32>)->Bool {
-    let prefix=value.at_or(0,0);let rest=if prefix==115 || prefix==108 || prefix==100 {value.drop(1)} else {value};
-    return word(rest,[text.code_units("vw"),text.code_units("vh"),text.code_units("vi"),text.code_units("vb"),text.code_units("vmin"),text.code_units("vmax")]) || word(value,[text.code_units("cqw"),text.code_units("cqh"),text.code_units("cqi"),text.code_units("cqb"),text.code_units("cqmin"),text.code_units("cqmax")]);
-}
-fn dimension_unit(name:List<u32>,unit:List<u32>)->Option<Bool> {
-    if name==text.code_units("length") {return Some(length_unit(unit));}
-    if name==text.code_units("angle") {return Some(word(unit,[text.code_units("deg"),text.code_units("grad"),text.code_units("rad"),text.code_units("turn")]));}
-    if name==text.code_units("time") {return Some(word(unit,[text.code_units("s"),text.code_units("ms")]));}
-    if name==text.code_units("frequency") {return Some(word(unit,[text.code_units("hz"),text.code_units("khz")]));}
-    if name==text.code_units("resolution") {return Some(word(unit,[text.code_units("dpi"),text.code_units("dpcm"),text.code_units("dppx"),text.code_units("x")]));}
-    if name==text.code_units("flex") {return Some(unit==text.code_units("fr"));}
-    return None;
-}
+fn length_unit(value:List<u32>)->Bool {return units.length_unit(value);}
+fn viewport_unit(value:List<u32>)->Bool {return units.viewport_unit(value);}
+fn dimension_unit(name:List<u32>,unit:List<u32>)->Option<Bool> {return units.dimension_unit(name,unit);}
 fn predicate(name:List<u32>,token:components.Token)->Option<Bool> {
     let kind=token_kind(name);
     // Scalar math functions require typed expression evaluation. Lexical token
     // predicates, by contrast, only classify the next token itself.
     if token.kind==2 && (name==text.code_units("number") || name==text.code_units("integer") || name==text.code_units("percentage") || dimension_unit(name,[])!=None) {return None;}
     if kind>0 {return Some(token.kind==kind);}
+    if name==text.code_units("length-percentage") && token.kind==11 {return Some(true);}
     if name==text.code_units("integer") {return Some(token.kind==10 && token.flags==1);}
     if name==text.code_units("zero") {return Some(token.kind==10 && zero(token.number));}
     if name==text.code_units("custom-ident") {return Some(token.kind==1 && custom_ident(token.value));}
     if name==text.code_units("dashed-ident") || name==text.code_units("custom-property-name") {return Some(token.kind==1 && components.custom_name(token.value));}
-    return dimension_unit(name,components.lower(token.value)).fold(fn(valid)=>Some(token.kind==12 && valid || name==text.code_units("length") && token.kind==10 && zero(token.number)),fn(unit)=>None);
+    return dimension_unit(name,components.lower(token.value)).fold(fn(valid)=>Some((token.kind==12 && valid || (name==text.code_units("length") || name==text.code_units("length-percentage")) && token.kind==10 && zero(token.number)) && (name!=text.code_units("resolution") || token.number.at_or(0,0)!=45 || zero(token.number))),fn(unit)=>None);
 }
-fn resolution(input:grammar.Input,request:grammar.Request,node:grammar.Node)->Resolution {
-    if length(node.range)>0 {return Resolution{ends:[],unsupported:true};}
-    return predicate(node.name,input.tokens.at_or(request.cursor,components.empty_token())).fold(fn(valid)=>Resolution{ends:if valid && request.cursor<length(input.tokens) {[request.cursor+1]} else {[]},unsupported:false},fn(unit)=>Resolution{ends:[],unsupported:true});
+fn numeric_error(error:numeric.Failure)->grammar.Failure {return match error {numeric.Failure.Budget=>grammar.Failure.Budget,numeric.Failure.InvalidInput=>grammar.Failure.InvalidGrammar,numeric.Failure.InvalidRange=>grammar.Failure.InvalidGrammar,numeric.Failure.Context=>grammar.Failure.Unsupported,numeric.Failure.Unsupported=>grammar.Failure.Unsupported};}
+fn numeric_resolution(input:grammar.Input,request:grammar.Request,node:grammar.Node)->Result<Resolution,grammar.Failure> {
+    let token=input.tokens.at_or(request.cursor,components.empty_token());
+    return numeric.matches(node.name,token,node.range,numeric.default_limits()).fold(fn(outcome)=>Ok(Resolution{ends:if outcome.accepted {[request.cursor+1]} else {[]},unsupported:false}),fn(error)=>if error==numeric.Failure.Context || error==numeric.Failure.Unsupported {Ok(Resolution{ends:[],unsupported:true})} else {Err(numeric_error(error))});
 }
-fn drive(state:grammar.Machine)->grammar.Machine {
-    return state.pending.fold(fn(request)=>resolved(state,request,resolution(state.input,request,grammar.node(state.graph,request.node))),fn(unit)=>grammar.step(state));
+fn eligible_resolution(input:grammar.Input,request:grammar.Request,node:grammar.Node,valid:Bool)->Result<Resolution,grammar.Failure> {
+    if !valid || request.cursor>=length(input.tokens) {return Ok(Resolution{ends:[],unsupported:false});}
+    return if length(node.range)>0 {numeric_resolution(input,request,node)} else {Ok(Resolution{ends:[request.cursor+1],unsupported:false})};
 }
+fn checked_resolution(input:grammar.Input,request:grammar.Request,node:grammar.Node)->Result<Resolution,grammar.Failure> {
+    return predicate(node.name,input.tokens.at_or(request.cursor,components.empty_token())).fold(fn(valid)=>eligible_resolution(input,request,node,valid),fn(unit)=>Ok(Resolution{ends:[],unsupported:true}));
+}
+// Compatibility accessor cannot expose a budget error; the actual machine
+// driver below uses the checked form and preserves Budget/InvalidGrammar.
+fn resolution(input:grammar.Input,request:grammar.Request,node:grammar.Node)->Resolution {return checked_resolution(input,request,node).fold(fn(value)=>value,fn(error)=>Resolution{ends:[],unsupported:true});}
+fn requested(state:grammar.Machine,request:grammar.Request)->grammar.Machine {return checked_resolution(state.input,request,grammar.node(state.graph,request.node)).fold(fn(value)=>grammar.resolve(state,value.ends,value.unsupported),fn(error)=>grammar.failed(state,error));}
+fn drive(state:grammar.Machine)->grammar.Machine {return state.pending.fold(fn(request)=>requested(state,request),fn(unit)=>grammar.step(state));}
 fn resolved(state:grammar.Machine,request:grammar.Request,value:Resolution)->grammar.Machine {return grammar.resolve(state,value.ends,value.unsupported);}
 fn run(state:grammar.Machine)->grammar.Machine {
     let end=repeat_until(state.remaining,state,fn(state)=>grammar.done(state),fn(index)=>fn(state)=>drive(state));

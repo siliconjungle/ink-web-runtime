@@ -1,6 +1,6 @@
 {
   "format": "ink-web-public-source-export-v2",
-  "source_revision": "d19cf71be6a48b3e094fbb53441fc091972820e4",
+  "source_revision": "02f4b0cf2a106635f76594742a3583925b61d249",
   "source_package": "@ink/web-runtime",
   "source_files": {
     "packages/web-runtime/css-unicode-range.mjs": "1ccc9cd78e7c8657ca16fa91f14825ad95aaaa1b713324e505fb916043a613e0",
@@ -36,6 +36,8 @@
     "runtime/css-font-face.ink": "af8bed5dcb61d9699dc8a8438b4f2f3241b1b97a0973dfc4c9dff4cd4f6b6e29",
     "runtime/css-frontend.ink": "650c2d8eab66b7467edd8c4ef9310284d3ecd6b702b4745e481ab5db04dbbad3",
     "runtime/css-lexer.ink": "860fb337116f02973a798e0cf484cd57d2a5e951af4aada8c728b005ffdd042a",
+    "runtime/css-numeric-range.ink": "0950bbe7e2c35b89292e60640f78a48927850fa50f6f39fa928f285ca075ca70",
+    "runtime/css-numeric-units.ink": "88327be79a6e3f164fc2bae4dd98569ec3b086f74978cb7fd4f7c6ccd8e5e6a9",
     "runtime/css-parser.ink": "2e0e028afa9e3c735960dccba81c08ed69f104babc02a6306a60fffd004c784c",
     "runtime/css-property-grammar.ink": "750cdc09f294413511d39cfdec4af0f9c755a702435f5074b2bc21893dd3bcbe",
     "runtime/css-rules.ink": "4ae2ed71ccca9669de60aa603a43936de1ea6af40e2fb04247a4e8e6de8255e7",
@@ -45,7 +47,7 @@
     "runtime/css-unicode-frontend.ink": "113db00c00871af6f96b821441da94939a445471d40a4f00273b497590d0f81e",
     "runtime/css-unicode-range.ink": "3b21bbb91c73b5e3247cc64f9b598ea408c74a874e5313e9ce97e78e4cab181e",
     "runtime/css-value-grammar.ink": "b8de4cdd8555a8e3dc7ab74749b0b2187a88c735364d5a6f692abefe84e583bf",
-    "runtime/css-value-primitives.ink": "0f64a2e7296a1a5647601c3d61a8e04093adef424faf997007eec7948093313a",
+    "runtime/css-value-primitives.ink": "2d8d1b040cbc9d429dd87e1d1aec9097cb8051d92ffbe5a047820fc370b5f046",
     "runtime/descriptor.ink": "1d580b8c5aceca0b86fa96020798ebb2816658dff2fc0548b7a744fcc6500d1c",
     "runtime/document.ink": "5b856bdf5c07ae0776d16bf457327a004b9e0d337eec39a58777c83f227be962",
     "runtime/dom-attribute-bindings.ink": "0ab6d97fa0b8c5a39f25fccec9be12874ba9dc502d5d4fcbf4cabd89119624e1",
@@ -88,6 +90,6 @@
     "runtime/work.ink": "c1539d0197777357b0b9343ff254d1d5fdf6f5d58e2d2faa59dc3e539ae5e78d"
   },
   "internal_dependencies": {},
-  "previous_public_commit": "75f457db90cc09761df5c5d20030e75cbaaddc6c",
+  "previous_public_commit": "a24772b1a1f1ca5b2e45cc0e6adea30b94b6ea20",
   "scope": "Exact authored implementation/runtime source with derived repository/dependency/documentation metadata. Preserves public Git ancestry. Publication is not a source-equivalence or full language/browser/target/performance claim."
 }
