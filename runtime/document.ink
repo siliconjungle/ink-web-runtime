@@ -55,13 +55,13 @@ fn preorder(document:Document,root:u32)->Result<List<u32>,Error> {
     return if walked.failed || length(walked.pending)!=0 {Err(Error.InvalidTree)} else {Ok(walked.order)};
 }
 fn text_piece(document:Document,id:u32)->List<u32> {
-    return node(document,id).fold(fn(current)=>if current.kind==3 {current.data} else {[]},fn(error)=>[]);
+    return node(document,id).fold(fn(current)=>if current.kind==3 || current.kind==4 {current.data} else {[]},fn(error)=>[]);
 }
 fn descendant_text(document:Document,root:u32)->Result<List<u32>,Error> {
     return preorder(document,root).fold(fn(order)=>Ok(foldl(order,[],fn(id)=>fn(text)=>text.concat(text_piece(document,id)))),fn(error)=>Err(error));
 }
 fn node_text(document:Document,id:u32,current:Node)->Result<Option<List<u32>>,Error> {
-    if current.kind==3 || current.kind==8 {return Ok(Some(current.data));}
+    if current.kind==3 || current.kind==4 || current.kind==7 || current.kind==8 {return Ok(Some(current.data));}
     if current.kind==1 || current.kind==11 {return descendant_text(document,id).fold(fn(text)=>Ok(Some(text)),fn(error)=>Err(error));}
     return Ok(None);
 }

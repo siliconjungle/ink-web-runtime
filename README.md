@@ -4,6 +4,12 @@ Ordinary Ink definitions for the developing web-language compiler stack.
 The package exports filesystem paths to its included Ink sources. Frontends
 import those definitions; target lowerings do not recognize application libraries.
 
+`document.ink` represents parsed HTML data and queries. `dom-tree.ink` adds owned
+tree insertion/removal/replacement/adoption, cloning/import and template inert
+ownership. Creation takes validated names/data. These are partial ordinary Ink
+kernels; JavaScript DOM bindings, observers, live ranges/collections, shadow DOM,
+custom-element and element-specific state hooks remain unimplemented.
+
 JavaScript execution remains partial. DOM, CSS layout/paint, arbitrary web
 application support, complete standards conformance, source correspondence and
 garbage collection remain unfinished. Publication does not establish those gates.

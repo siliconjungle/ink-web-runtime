@@ -1,6 +1,6 @@
 {
   "format": "ink-web-public-source-export-v2",
-  "source_revision": "20e672ce17094d913d218d9c3baaba6ec4195e3a",
+  "source_revision": "020a4976e0f273a96cf642b9ec9b562cf8f3a554",
   "source_package": "@ink/web-runtime",
   "source_files": {
     "packages/web-runtime/index.mjs": "302a02293a2c6966331506145958e0a9729de46eef6190f918fefd953cb289a1",
@@ -14,7 +14,8 @@
     "runtime/completion.ink": "610f329ce0d406664a31d607869fdd94a08e866eaba73ba9ad43047285cac98d",
     "runtime/control.ink": "a5781a3b33cbc5a5af07f12816f3f36bc57fc16447f7dd7cf55d9bca5b587b04",
     "runtime/descriptor.ink": "1d580b8c5aceca0b86fa96020798ebb2816658dff2fc0548b7a744fcc6500d1c",
-    "runtime/document.ink": "75b5a7ea99c4b836f203c08e9b9359e19be89b995dcf219fa5be6d2a3fadedd9",
+    "runtime/document.ink": "5b856bdf5c07ae0776d16bf457327a004b9e0d337eec39a58777c83f227be962",
+    "runtime/dom-tree.ink": "38e07970da8805415f8942ecc5e21073a152cbd4dd86367583df3bbcddbeac86",
     "runtime/enumeration.ink": "6e84a60d0a9b347cac06a7d08407f218c403f6f42a9f87df5c6dea9b59fc8768",
     "runtime/environment.ink": "7876c9d8c929974b8f0fc045b05964e32642d3a954c050779774db75e13cd8a5",
     "runtime/equality.ink": "dc62d85a434281c95f942f2b18043d774d26577ad3db0abcd1051e893b04cf0f",
@@ -43,6 +44,6 @@
     "runtime/work.ink": "c1539d0197777357b0b9343ff254d1d5fdf6f5d58e2d2faa59dc3e539ae5e78d"
   },
   "internal_dependencies": {},
-  "previous_public_commit": "1fab01c2dd3e18b56c1946e83c8816b9a6869137",
+  "previous_public_commit": "8bb1ece2bea15248b47174107b5ae7f9575ccb07",
   "scope": "Exact authored implementation/runtime source with derived repository/dependency/documentation metadata. Preserves public Git ancestry. Publication is not a source-equivalence or full language/browser/target/performance claim."
 }
