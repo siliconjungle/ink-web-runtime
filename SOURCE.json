@@ -1,6 +1,6 @@
 {
   "format": "ink-web-public-source-export-v2",
-  "source_revision": "7dbd02f85c335058687808c7ceca6fbb5925e12e",
+  "source_revision": "50f20800e03d021c890218b0f3ca2a5bf21206bd",
   "source_package": "@ink/web-runtime",
   "source_files": {
     "packages/web-runtime/index.mjs": "302a02293a2c6966331506145958e0a9729de46eef6190f918fefd953cb289a1",
@@ -14,6 +14,9 @@
     "runtime/completion.ink": "610f329ce0d406664a31d607869fdd94a08e866eaba73ba9ad43047285cac98d",
     "runtime/control.ink": "a5781a3b33cbc5a5af07f12816f3f36bc57fc16447f7dd7cf55d9bca5b587b04",
     "runtime/css-cascade.ink": "f20dca81a97dead9a7c07441cb20c8ad020a227fb163608f9fb3c81a6a670285",
+    "runtime/css-components.ink": "db726e20567459d46f905e3869ada08f926c0160e08e66ce3c88c65d2c4deb47",
+    "runtime/css-custom-properties.ink": "3d857ece72d34780524c414d2ec9bd633b6500065407398e3dfec001fdf7804e",
+    "runtime/css-custom-style.ink": "0bb5bc46992fa17d66bcd4b1b51d5adb877c29c199d89d205425e188b1c6e8d8",
     "runtime/css-selectors.ink": "772a2db362307f6d02f744a5758a1982a061ecdd70524f782f1c24eb17ff7077",
     "runtime/css-stylesheet.ink": "4a220ea087d15b9c00bd67dd713566734a7c1a1154545a90abc37bf81957d719",
     "runtime/descriptor.ink": "1d580b8c5aceca0b86fa96020798ebb2816658dff2fc0548b7a744fcc6500d1c",
@@ -58,6 +61,6 @@
     "runtime/work.ink": "c1539d0197777357b0b9343ff254d1d5fdf6f5d58e2d2faa59dc3e539ae5e78d"
   },
   "internal_dependencies": {},
-  "previous_public_commit": "47cdcfcc9749cafe1a08fd48677e4f0d139f7219",
+  "previous_public_commit": "103a00c3f7dbf53480b15d3f12c4c6d49f1c2917",
   "scope": "Exact authored implementation/runtime source with derived repository/dependency/documentation metadata. Preserves public Git ancestry. Publication is not a source-equivalence or full language/browser/target/performance claim."
 }
