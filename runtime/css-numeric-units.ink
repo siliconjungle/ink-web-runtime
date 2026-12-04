@@ -18,26 +18,25 @@ fn dimension_unit(name:List<u32>,unit:List<u32>)->Option<Bool> {
     return None;
 }
 fn scaled(family:u32,numerator:u32,denominator:u32)->Option<Scale> {return Some(Scale{family:family,numerator:numerator,denominator:denominator});}
+// The lookup depth is independent of the table length. Unknown relative units
+// need to return None even when this is called under a grammar/math driver.
+record ScaleEntry { unit:List<u32>, value:Scale, }
+fn scale_entry(unit:List<u32>,family:u32,numerator:u32,denominator:u32)->ScaleEntry {return ScaleEntry{unit:unit,value:Scale{family:family,numerator:numerator,denominator:denominator}};}
+fn scales()->List<ScaleEntry> {return [
+    scale_entry([],1,1,1),scale_entry([37],2,1,1),
+    scale_entry([112,120],3,1,1),scale_entry([105,110],3,96,1),
+    scale_entry([99,109],3,4800,127),scale_entry([109,109],3,480,127),
+    scale_entry([113],3,120,127),scale_entry([112,116],3,4,3),scale_entry([112,99],3,16,1),
+    scale_entry([115],4,1,1),scale_entry([109,115],4,1,1000),
+    scale_entry([100,101,103],5,1,1),scale_entry([103,114,97,100],5,9,10),
+    scale_entry([116,117,114,110],5,360,1),scale_entry([114,97,100],6,1,1),
+    scale_entry([104,122],7,1,1),scale_entry([107,104,122],7,1000,1),
+    scale_entry([100,112,112,120],8,1,1),scale_entry([120],8,1,1),
+    scale_entry([100,112,105],8,1,96),scale_entry([100,112,99,109],8,127,4800),
+    scale_entry([102,114],9,1,1)
+];}
+fn scale_step(unit:List<u32>,entry:ScaleEntry,found:Option<Scale>)->Option<Scale> {return if entry.unit==unit {Some(entry.value)} else {found};}
 fn scale(unit:List<u32>)->Option<Scale> {
-    if length(unit)==0 {return scaled(1,1,1);}
-    if unit==[37] {return scaled(2,1,1);}
-    if unit==text.code_units("px") {return scaled(3,1,1);}
-    if unit==text.code_units("in") {return scaled(3,96,1);}
-    if unit==text.code_units("cm") {return scaled(3,4800,127);}
-    if unit==text.code_units("mm") {return scaled(3,480,127);}
-    if unit==text.code_units("q") {return scaled(3,120,127);}
-    if unit==text.code_units("pt") {return scaled(3,4,3);}
-    if unit==text.code_units("pc") {return scaled(3,16,1);}
-    if unit==text.code_units("s") {return scaled(4,1,1);}
-    if unit==text.code_units("ms") {return scaled(4,1,1000);}
-    if unit==text.code_units("deg") {return scaled(5,1,1);}
-    if unit==text.code_units("grad") {return scaled(5,9,10);}
-    if unit==text.code_units("turn") {return scaled(5,360,1);}
-    if unit==text.code_units("rad") {return scaled(6,1,1);}
-    if unit==text.code_units("hz") {return scaled(7,1,1);}
-    if unit==text.code_units("khz") {return scaled(7,1000,1);}
-    if unit==text.code_units("dppx") || unit==text.code_units("x") {return scaled(8,1,1);}
-    if unit==text.code_units("dpi") {return scaled(8,1,96);}
-    if unit==text.code_units("dpcm") {return scaled(8,127,4800);}
-    return if unit==text.code_units("fr") {scaled(9,1,1)} else {None};
+    let empty:Option<Scale>=None;
+    return foldl(scales(),empty,fn(entry)=>fn(found)=>scale_step(unit,entry,found));
 }

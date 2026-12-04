@@ -1,0 +1,13 @@
+{
+  "format": "ink-web-css-checked-law-view-v1",
+  "compiler_sha256": "9622e978799577cfba8cb4f230d3c8ca5cdebfd84b99879c4724e5e0947ca5b7",
+  "view_sha256": "9afcf1f052681c17eaadf1fa25b7171ac63d89a3047cb3995364b377789aa416",
+  "law": "353ad0dcff4e1ffbc25afd63c4b69d884845453f7f71f60ff898c5f245cb1e6d",
+  "runtime_source": "css-math-types.ink",
+  "runtime_source_sha256": "5ba3feb404554ebadd11923a16af7653467ee43abb45c5cbe3ffda2543bbdce6",
+  "helper_source_sha256": "5e6cbc4e44ec465da16358cbb1f1342aca9e931f1b2e96c6f1e2899f50ae28fe",
+  "law_source_sha256": "43eb80cf66e5326cbe361c4e7e864e0e2cf239b6f2fb0c39ca5b885993afaee6",
+  "provided_certificate_sha256": "c96bb3a4b8e8ee186170dc6886ffaf974d0695d8d0a5567997d942c9c4115dcd",
+  "selected_proof_sha256": "9ab9f5987d03c712f325e1c4493285bb31e67a1cc8c379be1d0fd35fb11f2df3",
+  "scope": "Frozen checker proves hint-compatibility symmetry for all U32 pairs using the actual imported helper. A valid theorem for a counterfeit helper cannot authorize original helper use. One scalar definition-bound invariant, not complete type algebra, math parsing/evaluation, raising/source correspondence or performance. The actual consuming core must check the imported helper definition context. This optional closure is not a complete math parser/type/source/evaluation theorem."
+}

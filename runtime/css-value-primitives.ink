@@ -4,10 +4,15 @@ import "css-components.ink" as components;
 import "text.ink" as text;
 import "css-numeric-units.ink" as units;
 import "css-numeric-range.ink" as numeric;
+import "css-math-values.ink" as math_values;
+import "css-math-types.ink" as math_types;
+import "css-math-parser.ink" as math_parser;
 
-// Ordinary leaf predicates. Typed math, numeric ranges and specialized types
-// remain explicit unsupported requests, rather than approximate acceptance.
+// Ordinary scalar predicates and typed calculation eligibility. Unknown context
+// or specialized behavior stays Unsupported. Matching does not evaluate values.
 record Resolution { ends:List<u32>, unsupported:Bool, }
+record TypedState { machine:grammar.Machine, calculations:List<math_values.Obligation>, active:Option<math_values.Pending>, }
+record TypedMatch { value:grammar.Match, calculations:List<math_values.Obligation>, }
 record Zero { valid:Bool, digit:Bool, exponent:Bool, }
 fn zero_step(state:Zero,unit:u32)->Zero {
     if state.exponent {return state;}
@@ -71,10 +76,52 @@ fn checked_resolution(input:grammar.Input,request:grammar.Request,node:grammar.N
 // Compatibility accessor cannot expose a budget error; the actual machine
 // driver below uses the checked form and preserves Budget/InvalidGrammar.
 fn resolution(input:grammar.Input,request:grammar.Request,node:grammar.Node)->Resolution {return checked_resolution(input,request,node).fold(fn(value)=>value,fn(error)=>Resolution{ends:[],unsupported:true});}
-fn requested(state:grammar.Machine,request:grammar.Request)->grammar.Machine {return checked_resolution(state.input,request,grammar.node(state.graph,request.node)).fold(fn(value)=>grammar.resolve(state,value.ends,value.unsupported),fn(error)=>grammar.failed(state,error));}
+fn first(state:grammar.Machine)->TypedState {return TypedState{machine:state,calculations:[],active:None};}
+fn math_resolved(state:TypedState,request:grammar.Request,value:math_values.Resolution)->TypedState {
+    let obligations=match value.calculation {Some(calculation)=>state.calculations.concat([math_values.Obligation{node:request.node,start:request.cursor,end:calculation.end,calculation:calculation,range:value.range,integer:value.integer}]),None=>state.calculations};
+    if length(obligations)>state.machine.limits.captures {return TypedState{..state,machine:grammar.failed(state.machine,grammar.Failure.Budget),active:None};}
+    return TypedState{machine:grammar.resolve(grammar.Machine{..state.machine,remaining:state.machine.remaining-value.spent},value.ends,value.unsupported),calculations:obligations,active:None};
+}
+fn prepared(state:TypedState,request:grammar.Request,value:math_values.Prepared)->TypedState {
+    return match value.pending {Some(pending)=>TypedState{..state,machine:grammar.Machine{..state.machine,remaining:state.machine.remaining-value.value.spent},active:Some(pending)},None=>math_resolved(state,request,value.value)};
+}
+fn typed_requested(state:TypedState,request:grammar.Request,context:math_types.Context,explicit:Bool)->TypedState {
+    let machine=state.machine;let node=grammar.node(machine.graph,request.node);
+    return if math_values.is_math(machine.input,request.cursor,node) {match math_values.prepare(machine.input,request,node,context,explicit,machine.remaining) {Ok(value)=>prepared(state,request,value),Err(error)=>TypedState{..state,machine:grammar.failed(machine,error)}}} else {match checked_resolution(machine.input,request,node) {Ok(value)=>TypedState{..state,machine:grammar.resolve(machine,value.ends,value.unsupported)},Err(error)=>TypedState{..state,machine:grammar.failed(machine,error)}}};
+}
+fn advance_math(state:TypedState,pending:math_values.Pending)->TypedState {
+    if math_parser.done(pending.machine) {return match math_values.complete(pending) {Ok(value)=>math_resolved(state,pending.request,value),Err(error)=>TypedState{..state,machine:grammar.failed(state.machine,error),active:None}};}
+    if state.machine.remaining<=1 {return TypedState{..state,machine:grammar.failed(state.machine,grammar.Failure.Budget),active:None};}
+    return TypedState{..state,machine:grammar.Machine{..state.machine,remaining:state.machine.remaining-1},active:Some(math_values.Pending{..pending,machine:math_parser.step(pending.machine)})};
+}
+fn typed_step(state:TypedState,context:math_types.Context,explicit:Bool)->TypedState {
+    return match state.active {Some(pending)=>advance_math(state,pending),None=>match state.machine.pending {Some(request)=>typed_requested(state,request,context,explicit),None=>TypedState{..state,machine:grammar.step(state.machine)}}};
+}
+fn execute(state:grammar.Machine,context:math_types.Context,explicit:Bool)->TypedState {
+    let initial=first(state);let end=repeat_until(state.remaining,initial,fn(state)=>grammar.done(state.machine),fn(index)=>fn(state)=>typed_step(state,context,explicit));
+    return if grammar.done(end.machine) {end} else {typed_step(end,context,explicit)};
+}
+fn scalar_requested(state:grammar.Machine,request:grammar.Request)->grammar.Machine {return checked_resolution(state.input,request,grammar.node(state.graph,request.node)).fold(fn(value)=>grammar.resolve(state,value.ends,value.unsupported),fn(error)=>grammar.failed(state,error));}
+fn scalar_drive(state:grammar.Machine)->grammar.Machine {return state.pending.fold(fn(request)=>scalar_requested(state,request),fn(unit)=>grammar.step(state));}
+fn requested(state:grammar.Machine,request:grammar.Request)->grammar.Machine {
+    let node=grammar.node(state.graph,request.node);
+    if math_values.is_math(state.input,request.cursor,node) {return math_values.resolve(state.input,request,node,math_types.plain_context(),false,state.remaining).fold(fn(value)=>grammar.resolve(grammar.Machine{..state,remaining:state.remaining-value.spent},value.ends,value.unsupported),fn(error)=>grammar.failed(state,error));}
+    return scalar_requested(state,request);
+}
 fn drive(state:grammar.Machine)->grammar.Machine {return state.pending.fold(fn(request)=>requested(state,request),fn(unit)=>grammar.step(state));}
 fn resolved(state:grammar.Machine,request:grammar.Request,value:Resolution)->grammar.Machine {return grammar.resolve(state,value.ends,value.unsupported);}
+fn has_math(input:grammar.Input)->Bool {return foldl(input.tokens,false,fn(token)=>fn(found)=>found || token.kind==2 && math_types.function_name(token.value)>0);}
 fn run(state:grammar.Machine)->grammar.Machine {
-    let end=repeat_until(state.remaining,state,fn(state)=>grammar.done(state),fn(index)=>fn(state)=>drive(state));
-    return if grammar.done(end) {end} else {drive(end)};
+    if has_math(state.input) {return execute(state,math_types.plain_context(),false).machine;}
+    let end=repeat_until(state.remaining,state,fn(state)=>grammar.done(state),fn(index)=>fn(state)=>scalar_drive(state));
+    return if grammar.done(end) {end} else {scalar_drive(end)};
+}
+fn run_context(state:grammar.Machine,context:math_types.Context)->grammar.Machine {return if math_types.valid_context(context) {execute(state,context,true).machine} else {grammar.failed(state,grammar.Failure.InvalidInput)};}
+fn selected(obligation:math_values.Obligation,captures:List<grammar.Capture>)->Bool {return foldl(captures,false,fn(capture)=>fn(found)=>found || capture.node==obligation.node && capture.start==obligation.start && capture.end==obligation.end);}
+fn duplicate(values:List<math_values.Obligation>,value:math_values.Obligation)->Bool {return foldl(values,false,fn(before)=>fn(found)=>found || before.node==value.node && before.start==value.start && before.end==value.end);}
+fn select_step(values:List<math_values.Obligation>,value:math_values.Obligation,captures:List<grammar.Capture>)->List<math_values.Obligation> {return if selected(value,captures) && !duplicate(values,value) {values.concat([value])} else {values};}
+fn typed_output(state:TypedState)->Result<TypedMatch,grammar.Failure> {return grammar.output(state.machine).fold(fn(value)=>Ok(TypedMatch{value:value,calculations:if value.matched {foldl(state.calculations,[],fn(item)=>fn(result)=>select_step(result,item,value.captures))} else {[]}}),fn(error)=>Err(error));}
+fn match_context(graph:grammar.Graph,input:grammar.Input,context:math_types.Context,limits:grammar.Limits)->Result<TypedMatch,grammar.Failure> {
+    if !math_types.valid_context(context) {return Err(grammar.Failure.InvalidInput);}
+    return typed_output(execute(grammar.begin(graph,input,limits),context,true));
 }

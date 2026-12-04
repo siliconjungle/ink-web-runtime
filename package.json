@@ -9,7 +9,9 @@
     "./css-unicode-range": "./css-unicode-range.mjs",
     "./css-unicode-range/laws": "./generated/css-unicode-laws.json",
     "./css-declaration-block/laws": "./generated/css-declaration-block-laws.json",
-    "./css-value-grammar/laws": "./generated/css-value-grammar-laws.json"
+    "./css-value-grammar/laws": "./generated/css-value-grammar-laws.json",
+    "./css-math": "./css-math.mjs",
+    "./css-math/laws": "./generated/css-math-laws.json"
   },
   "files": [
     "index.mjs",
@@ -19,7 +21,8 @@
     "runtime/*.ink",
     "README.md",
     "LICENSE",
-    "css-unicode-range.mjs"
+    "css-unicode-range.mjs",
+    "css-math.mjs"
   ],
   "dependencies": {},
   "repository": {

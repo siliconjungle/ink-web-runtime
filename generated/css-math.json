@@ -1,0 +1,28 @@
+{
+  "format": "ink-web-css-math-javascript-kernel-v1",
+  "source_revision": "e056956bfce6411cbcadda6c2668a4d1488e8004",
+  "compiler_sha256": "9622e978799577cfba8cb4f230d3c8ca5cdebfd84b99879c4724e5e0947ca5b7",
+  "core_sha256": "ab130dbc211511bc9435bca1ef928de7b9070978b6c4b765a505874dbbd12db9",
+  "entry_sha256": "13df7f2ccc60ceed025ed0de47373fbaaa0d29e7f43a93a9cece0586f81da787",
+  "entry_bytes": 3495109,
+  "source_hashes": {
+    "runtime/css-math-frontend.ink": "15ba78dad357686fd20d26cba5c3097e563facc77a96f37747f7bfde495902a1",
+    "runtime/css-math-parser.ink": "6fc4052f87d420bbfe926f9620820a330b15217b46ca6f3e0e916f498b84cdee",
+    "runtime/css-math-types.ink": "5ba3feb404554ebadd11923a16af7653467ee43abb45c5cbe3ffda2543bbdce6",
+    "runtime/css-components.ink": "db726e20567459d46f905e3869ada08f926c0160e08e66ce3c88c65d2c4deb47",
+    "runtime/text.ink": "e03059da40108dbea391a7b1b74700f6ae0e6066f0f9c31f50cabd365490e678",
+    "runtime/css-numeric-units.ink": "7af4ac793fb63a777289f8c5cd6f4f3a086c0b52d1f006d162122170408f156d",
+    "runtime/css-value-grammar.ink": "b8de4cdd8555a8e3dc7ab74749b0b2187a88c735364d5a6f692abefe84e583bf",
+    "runtime/css-parser.ink": "2e0e028afa9e3c735960dccba81c08ed69f104babc02a6306a60fffd004c784c",
+    "runtime/css-lexer.ink": "860fb337116f02973a798e0cf484cd57d2a5e951af4aada8c728b005ffdd042a",
+    "runtime/css-codepoints.ink": "dcf7b593affabfbce23d382743209a23cd621271615387ac596917b1f5e5e1fc",
+    "tests/fixtures/css-math/cases.json": "578e109d7f0eeb895495b26097220b39e606b31eb87fc0b397152dee08eb14cb",
+    "tools/build-css-math-bridge.mjs": "38fa12dba8895452e9dc112b54cd9cafe4584bc8d1c2bc547c96945d8754f858",
+    "packages/web-compiler/ink.mjs": "20f16e00f084b5ee22e3113b9b6e69988f208f54038c8e790a2f34fbba4d5079",
+    "packages/web-compiler/javascript-artifacts.mjs": "2195c3685c7a27cda61df8d757606c5a70b37c8804dbee3b08c6e4fd7b6b9a4e"
+  },
+  "embedded_sources": {
+    "std:binary64_decimal": "4faa3256864e65910e6a3fa0dfb0e9d421e5a5d2668ae8c771792c3fc5970a2b"
+  },
+  "scope": "Existing generic JavaScript lowering of ordinary math parser/type/typed data boundary. Signed integer exponents are bounded explicit sign/magnitude records. Captured graph/token/source-span identities and finite checks do not prove frontend or full math semantics; no evaluation, simplification or range clamping."
+}

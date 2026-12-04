@@ -71,13 +71,29 @@ fn radians(a:Scalar,b:Scalar,left:units.Scale,right:units.Scale)->Result<Order,F
 }
 fn compare_scalar(a:Scalar,b:Scalar)->Result<Order,Failure> {
     if a.unit==b.unit || length(a.decimal.digits)==0 || length(b.decimal.digits)==0 {return Ok(Order{value:compare(a.decimal,b.decimal),method:0});}
-    return units.scale(a.unit).fold(fn(left)=>units.scale(b.unit).fold(fn(right)=>same_scale(a,b,left,right),fn(unit)=>Err(Failure.Context)),fn(unit)=>Err(Failure.Context));
+    // Resolve each finite unit-table lookup before entering result callbacks.
+    // This keeps late table entries within the reference nesting limit when
+    // the comparison is called through the calculation/grammar boundary.
+    let first=units.scale(a.unit);let second=units.scale(b.unit);
+    return first.fold(fn(left)=>second.fold(fn(right)=>same_scale(a,b,left,right),fn(unit)=>Err(Failure.Context)),fn(unit)=>Err(Failure.Context));
 }
 fn find(value:List<u32>,needle:List<u32>)->u32 {return repeat_until(length(value),0,fn(index)=>value.drop(index).take(length(needle))==needle,fn(index)=>fn(cursor)=>cursor+1);}
+// Canonical definition bounds have an ASCII number/unit spelling. A direct
+// single-token read avoids nesting a second complete tokenization machine in
+// the caller's grammar loop. All other spellings keep the full lexer path.
+fn bound_ascii(unit:u32)->Bool {return unit==37 || unit==43 || unit==45 || unit==46 || unit>=48 && unit<=57 || unit>=65 && unit<=90 || unit>=97 && unit<=122;}
+fn bound_scalar(value:List<u32>,limits:Limits)->Result<Scalar,Failure> {
+    if length(value)>limits.characters {return Err(Failure.Budget);}
+    if length(value)>0 && foldl(value,true,fn(unit)=>fn(ok)=>ok && bound_ascii(unit)) {
+        let next=lexer.next(value,0,lexer.current_profile());
+        if next.cursor==length(value) && (next.token.kind==10 || next.token.kind==11 || next.token.kind==12) {return scalar_token(next.token,limits);}
+    }
+    return scalar(value,limits);
+}
 fn bound(value:List<u32>,lower:Bool,limits:Limits)->Result<Bound,Failure> {
     let trimmed=text.trim(value);
     if lower && trimmed==[45,8734] || !lower && trimmed==[8734] {return Ok(Bound{infinite:true,scalar:empty_scalar()});}
-    return scalar(trimmed,limits).fold(fn(value)=>Ok(Bound{infinite:false,scalar:value}),fn(error)=>Err(error));
+    return bound_scalar(trimmed,limits).fold(fn(value)=>Ok(Bound{infinite:false,scalar:value}),fn(error)=>Err(error));
 }
 fn combine(lower:Bound,upper:List<u32>,legacy:Bool,limits:Limits)->Result<Range,Failure> {return bound(upper,false,limits).fold(fn(upper)=>Ok(Range{lower:lower,upper:upper,legacy:legacy}),fn(error)=>Err(error));}
 fn bracket(value:List<u32>,limits:Limits)->Result<Range,Failure> {

@@ -7,10 +7,20 @@ import those definitions; target lowerings do not recognize application librarie
 `runtimeFile('css-numeric-range.ink')` and `css-numeric-units.ink` supply ordinary
 literal range predicates and unit scales for the generic value-grammar engine.
 Decimal/rational comparisons preserve precision; cross-radian comparisons have
-an explicit finite binary64 method. Context-dependent conversions and typed
-math remain unsupported. The selected endpoint-order law is reusable against
+an explicit finite binary64 method. Context-dependent conversions remain
+unsupported. The selected endpoint-order law is reusable against
 the consuming grammar definition; it does not prove numeric arithmetic or full
 CSS/source equivalence.
+
+The optional `@ink/web-runtime/css-math` subpath supplies `captureMath` and
+`cssMathIdentity`. It runs the ordinary calculation parser/type kernel and
+returns source coordinates, calculation trees and exact signed-magnitude
+dimension exponents. `percentageBasis` declares the host's percentage context.
+The ordinary `css-value-primitives.ink` matcher can retain calculation trees,
+range annotations and integer-rounding obligations with `match_context`.
+Eligibility does not evaluate or clamp the expression. Missing context remains
+Unsupported. The optional `css-math/laws` view checks one hint-compatibility
+invariant against the consuming core; it does not prove full math semantics.
 
 The optional `@ink/web-runtime/css` subpath supplies `captureCSS`, `preprocessCSS`
 and `serializeCSSTokens`. These run a pinned existing generic JavaScript lowering
