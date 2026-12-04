@@ -10,6 +10,16 @@ ownership. Creation takes validated names/data. These are partial ordinary Ink
 kernels; JavaScript DOM bindings, observers, live ranges/collections, shadow DOM,
 custom-element and element-specific state hooks remain unimplemented.
 
+`dom-attributes.ink` supplies ordered attribute value-record reads, writes,
+removal and toggling, including HTML case folding, namespace validation and
+prefix preservation. `dom-names.ink` follows current DOM attribute-local-name and namespace-prefix
+validation; element creation still takes validated names.
+`dom-character-data.ink` supplies UTF-16 edits/substring, text setters,
+splitText, wholeText and normalization. Mutation observers/ranges, Trusted Types,
+attribute/parent reaction hooks, PI attribute maps and JavaScript WebIDL bindings
+remain open. Current-standard behavior has explicit recorded Chrome differences;
+these libraries do not establish full engine compatibility.
+
 JavaScript execution remains partial. DOM, CSS layout/paint, arbitrary web
 application support, complete standards conformance, source correspondence and
 garbage collection remain unfinished. Publication does not establish those gates.
